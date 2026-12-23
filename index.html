@@ -396,7 +396,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const glow=k=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,`rgba(${k[1]},1)`);q.addColorStop(.18,`rgba(${k[0]},.75)`);q.addColorStop(.5,`rgba(${k[0]},.18)`);q.addColorStop(1,`rgba(${k[0]},0)`);x.fillStyle=q;x.fillRect(0,0,64,64);return c};
   const spr=new Map([[HOT,glow(HOT)],[COOL,glow(COOL)]]);
   const start=(o={})=>{const u=runs[Math.random()*runs.length|0];return Object.assign(o,{u,s:-Math.random()*15,v:8+Math.random()*8,l:7+Math.random()*9})};
-  const pulses=Array.from({length:20},()=>{const o=start();o.s=Math.random()*o.u.p.length;return o});
+  const pulses=Array.from({length:10},()=>{const o=start();o.s=Math.random()*o.u.p.length;return o});
   let w=0,h=0,sc=1,ox=0,oy=0,last=0,raf=0;
   const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);sc=Math.max(w,h*RATIO);ox=(w-sc)*.5;oy=(h-sc/RATIO)*.55};
   const at=(p,i)=>{const j=Math.min(p.length-2,i|0),f=i-j,A=p[j],B=p[j+1];return [ox+(A[0]+(B[0]-A[0])*f)/2000*sc,oy+(A[1]+(B[1]-A[1])*f)/2000*sc/RATIO,A[2]/20000*sc]};
