@@ -4,6 +4,7 @@
 
 - `index.html` 画面のデザインと動作
 - `products.js` 会社情報と在庫データ(中身の変更はこのファイルだけを編集)
+- `board.webp` / `board-paths.js` トップの基板画像と、光が走る経路
 
 `index.html` をブラウザで開くと表示できます。ビルドは不要です。
 
